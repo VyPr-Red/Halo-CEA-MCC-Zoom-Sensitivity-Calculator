@@ -1,14 +1,17 @@
 # Halo Zoom Sensitivity Calculator (GUI)
 
-A standalone desktop app for the zoom-sensitivity manipulation calculator, built with
-Dear ImGui. It's a straight port of `ZoomSensCalc.cpp` — same math, same
-`viewAngleIncrementFinder` / `dotTowardAngle` / `angleAfterTurns` / `calcZoomSensManip`
-logic, verified to produce **bit-for-bit identical** output to the original CLI tool for
-matching inputs (including an original quirk in the CLI where the un-namespaced `abs()`
-call resolves to integer `abs(int)` rather than a float overload — that behavior is
-intentionally preserved in `zoomsens_calc.h` and documented with a comment there).
+A standalone desktop application for calculating Halo: MCC zoom sensitivity manipulations. Built with Dear ImGui, it searches for zoom sensitivity values and mouse movement combinations that produce precise in-game camera angle alignments.
 
-## Build on Manjaro
+## Features
+
+- Intuitive graphical interface built with Dear ImGui
+- Calculates valid zoom sensitivity manipulations
+- Displays results in a sortable, scrollable table
+- Copy results to the clipboard as plain text
+- Configurable starting angle, target angles, zoom factor, turn counts, and search depth
+- Self-contained calculation library (`zoomsens_calc.h`) that can be reused in other projects
+
+## Build (Manjaro)
 
 Install dependencies:
 
@@ -16,13 +19,13 @@ Install dependencies:
 sudo pacman -S --needed base-devel cmake glfw-x11 mesa
 ```
 
-(If you're on Wayland, `glfw-wayland` also works; either provides the `glfw3` pkg-config
-file CMake needs.)
+(If you're using Wayland, `glfw-wayland` also works.)
 
-Build:
+Build the project:
 
 ```bash
-mkdir build && cd build
+mkdir build
+cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make -j$(nproc)
 ```
@@ -35,19 +38,16 @@ Run:
 
 ## Usage
 
-- Fill in the inputs on the left (defaults match the original `main()`'s example values).
-- Click **Calculate**.
-- Results appear in a scrollable, sortable-by-eye table on the right: Zoom Sensitivity
-  Value, Dots to 1st Angle, and 2nd Angle Extra Dots — same three fields the CLI printed.
-- **Copy results as text** puts a plain-text version (matching the CLI's original
-  formatting) on your clipboard.
-- Max Dots is capped at 60 in the GUI as a safety guard, since the search is O(maxDots^3)
-  and the original only ever used 15.
+1. Enter the desired input values.
+2. Click **Calculate**.
+3. View the matching zoom sensitivity values and mouse movement combinations in the results table.
+4. Use **Copy Results as Text** to copy the output to the clipboard.
 
-## Files
+To prevent excessively long searches, **Max Dots** is limited to 60.
 
-- `main.cpp` — the GUI (GLFW + OpenGL3 backend, ImGui widgets)
-- `zoomsens_calc.h` — the ported calculation logic (no GUI dependencies; you could drop
-  this into another project or write a quick CLI wrapper around it)
-- `imgui/` — trimmed Dear ImGui source (only what's needed to build)
-- `CMakeLists.txt` — build config
+## Project Structure
+
+- `main.cpp` — GUI implementation (GLFW + OpenGL3 backend with Dear ImGui)
+- `zoomsens_calc.h` — Core calculation library
+- `imgui/` — Dear ImGui source files required for the application
+- `CMakeLists.txt` — CMake build configuration
